@@ -16,7 +16,8 @@ echo '==========================================================================
 echo 'load pg_denormalized'
 echo '================================================================================'
 # FIXME: copy your solution to the previous problem here
-
+echo "$files" | time parallel --halt soon,fail=1 ./load_denormalized.sh
+# FIXME: implement this with GNU parallel
 # NOTE:
 # I have removed the pg_normalized code from this repo.
 # The only difference between pg_normalized and pg_normalized_batch is how the data is loaded.
@@ -27,3 +28,4 @@ echo '==========================================================================
 echo 'load pg_normalized_batch'
 echo '================================================================================'
 # FIXME: copy your solution to the previous problem here
+echo "$files" | time parallel --halt soon,fail=1 ./load_normalized_batch.sh
